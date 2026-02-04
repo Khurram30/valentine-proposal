@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+            user-select: none;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            padding: 20px;
+            overflow: hidden;
+            cursor: default;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.98);
+            border-radius: 25px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;			
+            max-width: 800px; /* Wider container */
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            border: 12px solid #ff3366;
+            transition: transform 0.3s ease;
+        }
+        
+        .container:hover {
+            transform: translateY(-5px) scale(1.005);
+        }
+        
+        h1 {
+            color: #ff3366;
+            margin-bottom: 40px;
+            font-size: 2.8rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.15);
+            line-height: 1.4;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .question {
+            background: linear-gradient(to right, #fff0f5, #fff8f8);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 3px dashed #ff3366;
+            position: relative;
+        }
+        
+        .question-text {
+            font-size: 2rem;
+            color: #ff3366;
+            font-weight: bold;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 200px;
+            background: rgba(255, 240, 245, 0.5);
+            border-radius: 20px;
+            padding: 30px;
+            border: 3px solid rgba(255, 51, 102, 0.2);
+            overflow: hidden;
+        }
+        
+        .button-wrapper {
+            position: relative;
+            z-index: 5;
+        }
+        
+        .yes-btn {
+            padding: 25px 50px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+            background: linear-gradient(145deg, #4CAF50, #2E7D32);
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            transform: scale(1);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 12px 25px rgba(76, 175, 80, 0.4); }
+            50% { box-shadow: 0 12px 35px rgba(76, 175, 80, 0.7); }
+            100% { box-shadow: 0 12px 25px rgba(76, 175, 80, 0.4); }
+        }
+        
+        .yes-btn:hover {
+            background: linear-gradient(145deg, #2E7D32, #1B5E20);
+            transform: scale(1.08);
+            box-shadow: 0 15px 35px rgba(76, 175, 80, 0.8);
+        }
+        
+        .no-btn {
+            padding: 25px 50px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 60px;
+            cursor: not-allowed;
+            transition: all 0.15s linear;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+            position: absolute;
+            z-index: 20;
+            background: linear-gradient(145deg, #ff4444, #cc0000);
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            transform: scale(1);
+            pointer-events: auto;
+        }
+        
+        .no-btn:hover {
+            background: linear-gradient(145deg, #cc0000, #990000);
+        }
+        
+        .message {
+            margin-top: 40px;
+            padding: 25px;
+            background: linear-gradient(to right, #fff0f5, #fff8f8);
+            border-radius: 20px;
+            border-left: 8px solid #ff3366;
+            font-size: 1.4rem;
+            color: #ff3366;
+            display: none;
+            animation: messageAppear 0.5s ease;
+            font-weight: bold;
+        }
+        
+        @keyframes messageAppear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .gif-container {
+            margin-top: 30px;
+            display: none;
+            animation: gifAppear 0.8s ease-out;
+        }
+        
+        @keyframes gifAppear {
+            0% { 
+                opacity: 0; 
+                transform: scale(0.5) rotate(-10deg); 
+            }
+            70% { 
+                opacity: 0.8; 
+                transform: scale(1.05) rotate(5deg); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1) rotate(0deg); 
+            }
+        }
+        
+        .mind-blown-gif {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+            border: 5px solid #ff3366;
+        }
+        
+        .gif-caption {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #ff3366;
+            font-size: 1.3rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 51, 102, 0.8);
+            font-size: 1.8rem;
+            opacity: 0;
+            z-index: 1;
+        }
+        
+        .cursor-tracker {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(255, 51, 102, 0.2);
+            pointer-events: none;
+            z-index: 100;
+            display: none;
+        }
+        
+        .no-btn-shadow {
+            position: absolute;
+            border-radius: 60px;
+            background: rgba(255, 51, 102, 0.1);
+            pointer-events: none;
+            z-index: 15;
+            display: none;
+        }
+        
+        .escape-message {
+            position: absolute;
+            color: #ff3366;
+            font-weight: bold;
+            font-size: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 30;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question-text {
+                font-size: 1.5rem;
+            }
+            
+            .yes-btn, .no-btn {
+                padding: 20px 40px;
+                font-size: 1.5rem;
+            }
+            
+            .buttons-container {
+                min-height: 250px;
+            }
+        }
+        
+        /* Animation for when button escapes */
+        @keyframes escape {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .escape-animation {
+            animation: escape 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-heart" style="color:#ff3366;"></i> Valentine's Day Proposal <i class="fas fa-heart" style="color:#ff3366;"></i></h1>
+        
+        <div class="question">
+            <div class="question-text">
+                Hamza, will you be my Valentine? 💖
+            </div>
+        </div>
+        
+        <div class="buttons-container" id="buttonsContainer">
+            <div class="button-wrapper">
+                <button class="yes-btn" id="yesBtn">
+                    <i class="fas fa-heart"></i> YES! <i class="fas fa-heart"></i>
+                </button>
+            </div>
+            
+            <button class="no-btn" id="noBtn">
+                NO <i class="fas fa-running"></i>
+            </button>
+            
+            <div class="no-btn-shadow" id="noBtnShadow"></div>
+            <div class="hearts-container" id="heartsContainer"></div>
+        </div>
+        
+        <div class="message" id="message"></div>
+        
+        <div class="gif-container" id="gifContainer">
+            <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExcjh2M2cwaG5ybDlkYmU4ZWNieWhlM2c1MWh3YzBvdWRpMjFwaXE3bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/75ZaxapnyMp2w/giphy.gif" 
+                 alt="Mind Officially Blown GIF" 
+                 class="mind-blown-gif">
+            <div class="gif-caption">
+                MY MIND IS OFFICIALLY BLOWN! 💥
+            </div>
+        </div>
+        
+        <div class="cursor-tracker" id="cursorTracker"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const message = document.getElementById('message');
+            const gifContainer = document.getElementById('gifContainer');
+            const buttonsContainer = document.getElementById('buttonsContainer');
+            const heartsContainer = document.getElementById('heartsContainer');
+            const cursorTracker = document.getElementById('cursorTracker');
+            const noBtnShadow = document.getElementById('noBtnShadow');
+            
+            // Game state variables
+            let cursorHistory = [];
+            let escapeSpeed = 25;
+            let predictionWindow = 10;
+            
+            // Initialize button position
+            let noBtnPosition = {
+                x: buttonsContainer.offsetWidth * 0.7,
+                y: buttonsContainer.offsetHeight * 0.5
+            };
+            
+            // Update button position
+            updateNoBtnPosition();
+            
+            // Function to update NO button position
+            function updateNoBtnPosition() {
+                noBtn.style.left = noBtnPosition.x + 'px';
+                noBtn.style.top = noBtnPosition.y + 'px';
+                
+                // Update shadow position
+                noBtnShadow.style.left = (noBtnPosition.x - 5) + 'px';
+                noBtnShadow.style.top = (noBtnPosition.y - 5) + 'px';
+                noBtnShadow.style.width = (noBtn.offsetWidth + 10) + 'px';
+                noBtnShadow.style.height = (noBtn.offsetHeight + 10) + 'px';
+            }
+            
+            // Function to create escape message
+            function createEscapeMessage(x, y) {
+                const messages = [
+                    "NICE TRY!",
+                    "TOO SLOW!",
+                    "CAN'T CATCH ME!",
+                    "MISSED!",
+                    "ALMOST!",
+                    "NOT TODAY!",
+                    "TOO PREDICTABLE!",
+                    "I SEE YOU!"
+                ];
+                
+                const message = document.createElement('div');
+                message.className = 'escape-message';
+                message.textContent = messages[Math.floor(Math.random() * messages.length)];
+                message.style.left = x + 'px';
+                message.style.top = y + 'px';
+                
+                buttonsContainer.appendChild(message);
+                
+                // Animate message
+                const animation = message.animate([
+                    { opacity: 1, transform: 'translateY(0) scale(1)' },
+                    { opacity: 0, transform: 'translateY(-50px) scale(1.5)' }
+                ], {
+                    duration: 1000,
+                    easing: 'ease-out'
+                });
+                
+                // Remove after animation
+                animation.onfinish = () => message.remove();
+            }
+            
+            // Function to predict cursor movement
+            function predictCursorMovement() {
+                if (cursorHistory.length < 2) return { dx: 0, dy: 0 };
+                
+                // Calculate average movement direction
+                let avgDx = 0;
+                let avgDy = 0;
+                
+                for (let i = 1; i < Math.min(cursorHistory.length, predictionWindow); i++) {
+                    avgDx += cursorHistory[i].x - cursorHistory[i-1].x;
+                    avgDy += cursorHistory[i].y - cursorHistory[i-1].y;
+                }
+                
+                avgDx /= Math.min(cursorHistory.length, predictionWindow) - 1;
+                avgDy /= Math.min(cursorHistory.length, predictionWindow) - 1;
+                
+                // Predict future position (extrapolate)
+                const predictSteps = 5;
+                return {
+                    dx: avgDx * predictSteps,
+                    dy: avgDy * predictSteps
+                };
+            }
+            
+            // Main function to move button away from cursor
+            function moveButtonAway(e) {
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                const cursorX = e.clientX - containerRect.left;
+                const cursorY = e.clientY - containerRect.top;
+                
+                // Show cursor tracker
+                cursorTracker.style.display = 'block';
+                cursorTracker.style.left = (cursorX - 10) + 'px';
+                cursorTracker.style.top = (cursorY - 10) + 'px';
+                
+                // Record cursor history for prediction
+                cursorHistory.unshift({ x: cursorX, y: cursorY, time: Date.now() });
+                
+                // Keep history limited
+                if (cursorHistory.length > predictionWindow) {
+                    cursorHistory.pop();
+                }
+                
+                // Calculate button center
+                const btnCenterX = noBtnPosition.x + noBtn.offsetWidth / 2;
+                const btnCenterY = noBtnPosition.y + noBtn.offsetHeight / 2;
+                
+                // Calculate distance between cursor and button center
+                const distance = Math.sqrt(
+                    Math.pow(cursorX - btnCenterX, 2) + 
+                    Math.pow(cursorY - btnCenterY, 2)
+                );
+                
+                // ESCAPE LOGIC - Making it extremely hard to catch
+                
+                // Proximity-based escape (when cursor is close)
+                if (distance < 150) {
+                    // Add escape animation
+                    noBtn.classList.add('escape-animation');
+                    setTimeout(() => noBtn.classList.remove('escape-animation'), 300);
+                    
+                    // Create escape message
+                    createEscapeMessage(cursorX, cursorY);
+                    
+                    // Predict cursor movement
+                    const prediction = predictCursorMovement();
+                    
+                    // Calculate escape direction (away from predicted cursor position)
+                    const predictedCursorX = cursorX + prediction.dx;
+                    const predictedCursorY = cursorY + prediction.dy;
+                    
+                    // Vector from predicted cursor to button
+                    let escapeX = btnCenterX - predictedCursorX;
+                    let escapeY = btnCenterY - predictedCursorY;
+                    
+                    // Normalize escape vector
+                    const escapeDistance = Math.sqrt(escapeX * escapeX + escapeY * escapeY);
+                    escapeX = (escapeX / escapeDistance) * escapeSpeed;
+                    escapeY = (escapeY / escapeDistance) * escapeSpeed;
+                    
+                    // Add some randomness to make it unpredictable
+                    const randomAngle = (Math.random() - 0.5) * Math.PI / 3;
+                    const cos = Math.cos(randomAngle);
+                    const sin = Math.sin(randomAngle);
+                    
+                    const newEscapeX = escapeX * cos - escapeY * sin;
+                    const newEscapeY = escapeX * sin + escapeY * cos;
+                    
+                    // Calculate new position
+                    let newX = noBtnPosition.x + newEscapeX;
+                    let newY = noBtnPosition.y + newEscapeY;
+                    
+                    // Boundary checking with bounce logic
+                    const maxX = buttonsContainer.offsetWidth - noBtn.offsetWidth;
+                    const maxY = buttonsContainer.offsetHeight - noBtn.offsetHeight;
+                    
+                    // If hitting boundary, bounce in opposite direction
+                    if (newX < 0 || newX > maxX) {
+                        newX = Math.max(0, Math.min(newX, maxX));
+                        // Bounce effect
+                        createHeart(btnCenterX, btnCenterY);
+                    }
+                    
+                    if (newY < 0 || newY > maxY) {
+                        newY = Math.max(0, Math.min(newY, maxY));
+                        // Bounce effect
+                        createHeart(btnCenterX, btnCenterY);
+                    }
+                    
+                    // Anti-corner trapping logic
+                    // If button is getting trapped in corner, jump to opposite side
+                    const cornerThreshold = 50;
+                    const isNearCorner = 
+                        (newX < cornerThreshold && newY < cornerThreshold) ||
+                        (newX < cornerThreshold && newY > maxY - cornerThreshold) ||
+                        (newX > maxX - cornerThreshold && newY < cornerThreshold) ||
+                        (newX > maxX - cornerThreshold && newY > maxY - cornerThreshold);
+                    
+                    if (isNearCorner && Math.random() > 0.7) {
+                        // Teleport to a safer position
+                        newX = Math.random() * maxX;
+                        newY = Math.random() * maxY;
+                        createHeartExplosion(btnCenterX, btnCenterY);
+                    }
+                    
+                    // Anti-pattern logic - if user is trying to corner the button
+                    if (Math.random() > 0.9) {
+                        // Occasionally make an unpredictable jump
+                        newX = Math.random() * maxX;
+                        newY = Math.random() * maxY;
+                        createHeartExplosion(btnCenterX, btnCenterY);
+                    }
+                    
+                    // Update position
+                    noBtnPosition.x = newX;
+                    noBtnPosition.y = newY;
+                    updateNoBtnPosition();
+                    
+                    // Show shadow
+                    noBtnShadow.style.display = 'block';
+                    
+                    // Create hearts at cursor position
+                    createHeart(cursorX, cursorY);
+                    if (distance < 80) createHeart(cursorX + 20, cursorY - 20);
+                }
+            }
+            
+            // Function to create a heart particle
+            function createHeart(x, y) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.innerHTML = '❤️';
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+                
+                heartsContainer.appendChild(heart);
+                
+                // Random animation
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 30 + Math.random() * 70;
+                const size = 0.5 + Math.random() * 1.5;
+                
+                const animation = heart.animate([
+                    { 
+                        opacity: 1, 
+                        transform: `translate(0, 0) scale(1)` 
+                    },
+                    { 
+                        opacity: 0.8, 
+                        transform: `translate(${Math.cos(angle) * distance}px, ${-Math.sin(angle) * distance}px) scale(${size})` 
+                    },
+                    { 
+                        opacity: 0, 
+                        transform: `translate(${Math.cos(angle) * distance * 1.5}px, ${-Math.sin(angle) * distance * 1.5 - 20}px) scale(0)` 
+                    }
+                ], {
+                    duration: 800 + Math.random() * 800,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => heart.remove();
+            }
+            
+            // Function to create heart explosion
+            function createHeartExplosion(x, y) {
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => createHeart(x, y), i * 50);
+                }
+            }
+            
+            // Add event listeners
+            buttonsContainer.addEventListener('mousemove', moveButtonAway);
+            
+            // Hide cursor tracker when leaving container
+            buttonsContainer.addEventListener('mouseleave', () => {
+                cursorTracker.style.display = 'none';
+                noBtnShadow.style.display = 'none';
+            });
+            
+            // YES button click - CORRECTED VERSION
+            yesBtn.addEventListener('click', function() {
+                // Hide the message and show only GIF
+                message.style.display = 'none';
+                
+                // Show the GIF container
+                gifContainer.style.display = 'block';
+                
+                // Hide the buttons container
+                buttonsContainer.style.display = 'none';
+                
+                // Hide the question section
+                //document.querySelector('.question').style.display = 'none';
+                
+                // Hide the title
+                //document.querySelector('h1').style.display = 'none';
+                
+                // Celebration! - More hearts
+                for (let i = 0; i < 100; i++) {
+                    setTimeout(() => {
+                        const container = document.querySelector('.container');
+                        const x = Math.random() * container.offsetWidth;
+                        const y = Math.random() * container.offsetHeight;
+                        createHeart(x, y);
+                    }, i * 30);
+                }
+                
+                // Disable escape logic
+                buttonsContainer.removeEventListener('mousemove', moveButtonAway);
+                
+                // Scroll to show the GIF if needed
+                setTimeout(() => {
+                    gifContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 300);
+            });
+            
+            // NO button click - This should be nearly impossible
+            noBtn.addEventListener('click', function() {
+                // If somehow clicked, make it escape dramatically
+                message.innerHTML = `
+                    <h3>😲 HOW DID YOU CLICK THAT?!</h3>
+                    <p>That was supposed to be impossible! But you still have to click YES! 😉</p>
+                `;
+                message.style.display = 'block';
+                message.classList.add('show');
+                
+                // Make button escape dramatically
+                const maxX = buttonsContainer.offsetWidth - noBtn.offsetWidth;
+                const maxY = buttonsContainer.offsetHeight - noBtn.offsetHeight;
+                
+                noBtnPosition.x = Math.random() * maxX;
+                noBtnPosition.y = Math.random() * maxY;
+                updateNoBtnPosition();
+                
+                // Increase escape speed
+                escapeSpeed = Math.min(escapeSpeed + 5, 45);
+                
+                createHeartExplosion(noBtnPosition.x + noBtn.offsetWidth/2, noBtnPosition.y + noBtn.offsetHeight/2);
+            });
+            
+            // Add some initial hearts
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * buttonsContainer.offsetWidth;
+                    const y = Math.random() * buttonsContainer.offsetHeight;
+                    createHeart(x, y);
+                }, i * 200);
+            }
+        });
+    </script>
+</body>
+</html>
